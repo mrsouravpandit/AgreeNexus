@@ -1,99 +1,161 @@
+/* --- Base Styles --- */
 body, html {
   margin: 0;
   padding: 0;
-  font-family: Arial, sans-serif;
+  /* Use a more modern, readable font stack */
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #333; /* Darker, softer text color */
 }
 
+/* --- App Container (Background & Layout) --- */
 .app-container {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: flex-start;
+  /* Use the background image as before */
   background: url('assets/bg.png') no-repeat center center fixed;
   background-size: cover;
-  padding: 20px;
+  padding: 40px 20px; /* Increased top padding */
 }
 
+/* --- Header --- */
 .header {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 20px;
-  margin-bottom: 30px;
+  margin-bottom: 40px;
+  padding: 15px 30px;
+  /* Soft shadow for depth */
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  border-radius: 10px;
+  background-color: rgba(0, 0, 0, 0.4); /* Darker, semi-transparent background for contrast */
 }
 
 .header-title {
-  font-size: 2em;
+  font-size: 2.2em; /* Slightly larger title */
   color: #fff;
+  font-weight: 600; /* Medium bold */
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
 }
 
 .header-logo {
-  height: 50px;
+  height: 60px; /* Slightly larger logo */
 }
 
+/* --- Main Card --- */
+/* --- Main Card (Retained from previous suggestion) --- */
 .main-card {
-  background-color: rgba(255,255,255,0.9);
-  padding: 20px;
-  border-radius: 10px;
-  width: 350px;
+  background-color: rgba(255, 255, 255, 0.95);
+  padding: 30px;
+  border-radius: 15px;
+  width: 380px;
+  max-width: 90%;
   text-align: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
 }
 
+/* --- Upload Section (Focus on Centering) --- */
 .upload-section {
-  margin-bottom: 20px;
+  margin-bottom: 25px;
+  /* Use Flexbox to ensure vertical elements are well-aligned */
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* Center items horizontally */
+}
+
+#file-input-wrapper {
+  /* Ensure the wrapper itself is treated as a block for centering */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .custom-file-upload {
+  /* ... (Existing styles for button) ... */
   display: inline-block;
-  padding: 10px 20px;
+  padding: 12px 25px;
   cursor: pointer;
-  background-color: #4CAF50;
+  background-color: #38761d;
   color: white;
-  border-radius: 5px;
-  margin-bottom: 10px;
+  border-radius: 8px;
+  margin-bottom: 10px; /* Reduced margin since prompt is close */
+  transition: background-color 0.3s ease, transform 0.1s ease;
+  font-weight: 600;
+  letter-spacing: 0.5px;
 }
 
 .upload-prompt {
-  color: #555;
+  color: #777;
+  font-size: 0.9em;
+  margin-bottom: 0; /* Remove default margin to keep it close to button */
 }
 
+/* --- Image and Clear Button --- */
 .image-preview {
   max-width: 100%;
-  border-radius: 10px;
-  margin-bottom: 10px;
+  height: auto; /* Ensure responsiveness */
+  border-radius: 12px;
+  margin-bottom: 15px;
+  border: 4px solid #f0f0f0;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
 }
 
 .clear-button {
-  padding: 8px 15px;
+  padding: 10px 20px;
   cursor: pointer;
-  background-color: #f44336;
+  background-color: #cc0000;
   color: white;
   border: none;
-  border-radius: 5px;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: background-color 0.3s ease;
 }
 
-.status-text.loading {
-  color: #007bff;
-}
-
+/* --- Prediction Result Section Styling --- */
 .prediction-result {
   text-align: left;
+  border-top: 2px solid #eee;
+  padding-top: 15px;
+  margin-top: 10px;
 }
 
 .result-heading {
-  margin-bottom: 10px;
+  text-align: center; /* Center the result heading */
+  margin-bottom: 15px;
+  color: #38761d;
+  font-size: 1.4em;
+  font-weight: 700;
 }
 
 .result-item {
-  margin: 5px 0;
+  margin: 10px 0;
+  font-size: 1.1em;
+  /* Use Flexbox for cleaner alignment of label and value */
+  display: flex;
+  justify-content: space-between; /* Pushes label to left, value to right */
+  align-items: center;
+  padding: 5px 0;
+  border-bottom: 1px dashed #eee; /* Subtle separator */
+}
+
+.result-item:last-child {
+  border-bottom: none; /* No separator on the last item */
 }
 
 .result-label {
-  font-weight: bold;
+  font-weight: 600;
+  color: #555;
 }
 
 .result-value-confidence {
-  color: green;
-  font-weight: bold;
+  color: #32a852;
+  font-weight: 700;
+  font-size: 1.2em;
+  /* Add a small tag/badge style */
+  background-color: #e6ffe6;
+  padding: 5px 10px;
+  border-radius: 5px;
 }
