@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgreNexus: Potato Disease Classification</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="header">
+      <h1 class="header-title">AgreNexus: Potato Disease Classification</h1>
+      <img src="assets/cblogo.png" alt="logo" class="header-logo">
+    </header>
+
+    <!-- Main Card -->
+    <div class="main-card">
+      <div class="upload-section">
+        <div id="file-input-wrapper">
+          <label for="file-upload" class="custom-file-upload">Choose Image</label>
+          <input id="file-upload" type="file" accept="image/*" style="display:none">
+          <p class="upload-prompt">Upload a potato leaf image</p>
+        </div>
+        <img id="preview" src="" alt="Preview" class="image-preview" style="display:none">
+        <button id="clear-button" class="clear-button" style="display:none">Upload New Image</button>
+      </div>
+
+      <!-- Result Section -->
+      <div class="result-section">
+        <p id="status-text" class="status-text"></p>
+        <div id="prediction-result" class="prediction-result" style="display:none">
+          <h3 class="result-heading">Prediction Result</h3>
+          <p class="result-item">
+            <span class="result-label">Class:</span>
+            <span id="result-class" class="result-value"></span>
+          </p>
+          <p class="result-item">
+            <span class="result-label">Confidence:</span>
+            <span id="result-confidence" class="result-value-confidence"></span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
